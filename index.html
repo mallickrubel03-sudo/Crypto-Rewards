@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110f">
+<title>RewardZone - Discover Rewards & Offers</title>
+<meta name="description" content="Discover featured rewards, promotional offers and special opportunities.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#07110f;
+ --card:#101b18;
+ --border:#25332e;
+ --green:#00db83;
+ --orange:#ffad35;
+ --text:#f5f7f5;
+ --muted:#9aa9a1;
+}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ max-width:650px;
+ margin:auto;
+ padding-bottom:85px;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#091411;
+ border-bottom:1px solid var(--border);
+ padding:15px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+}
+.logo{font-size:21px;font-weight:900}
+.logo span{color:var(--green)}
+.header-link{color:white;text-decoration:none;font-size:12px}
+.hero{padding:24px 16px 15px}
+.tag{color:var(--green);font-size:10px;letter-spacing:2px;font-weight:bold}
+h1{font-size:32px;line-height:1.12;margin:13px 0}
+h1 span{color:var(--orange)}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.6}
+.ad{
+ margin:14px 10px;
+ min-height:70px;
+ border:1px dashed #405149;
+ border-radius:10px;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ color:#82928a;
+ background:#0b1512;
+ font-size:11px;
+ text-align:center;
+ overflow:hidden;
+}
+.ad small{color:#66776e;margin-bottom:6px}
+.ad img{max-width:100%;height:auto}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px 15px 10px;
+}
+.section-title h2{font-size:17px}
+.section-title span{font-size:11px;color:var(--green)}
+.filters{
+ display:flex;gap:8px;overflow-x:auto;
+ padding:5px 12px 15px;
+ scrollbar-width:none;
+}
+.filter{
+ background:#14211c;border:1px solid var(--border);
+ color:#cbd5cf;padding:9px 14px;
+ border-radius:20px;white-space:nowrap;
+ font-size:11px;cursor:pointer;
+}
+.filter.active{background:#17432f;color:#55f5aa;border-color:#168b57}
+.offers{padding:0 10px}
+.offer{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:13px;padding:14px;
+ margin-bottom:11px;
+ display:flex;gap:12px;align-items:center;
+ transition:.2s;
+}
+.offer:hover{border-color:#4b725d;transform:translateY(-2px)}
+.offer-icon{
+ width:43px;height:43px;flex-shrink:0;
+ border-radius:11px;background:#192922;
+ display:flex;align-items:center;
+ justify-content:center;font-size:23px;
+}
+.offer-info{flex:1;min-width:0}
+.offer-info h3{font-size:14px;margin-bottom:5px}
+.offer-info p{font-size:11px;color:var(--muted);line-height:1.5}
+.offer-info small{display:block;color:#7c9285;font-size:10px;margin-top:9px}
+.offer-right{text-align:right;min-width:82px}
+.offer-right strong{font-size:12px;color:var(--green);display:block;margin-bottom:10px}
+.claim{
+ border:0;border-radius:20px;
+ background:var(--orange);color:#17130c;
+ padding:9px 14px;font-weight:bold;
+ font-size:11px;cursor:pointer;
+}
+.claim:hover{background:#ffd17a}
+.sponsored{
+ font-size:9px;color:#8e9d95;
+ margin-top:5px;display:block;
+}
+.inline-ad{
+ min-height:95px;margin:12px 0;
+ border:1px dashed #34483d;
+ border-radius:12px;
+ background:#0b1712;
+ display:flex;justify-content:center;
+ align-items:center;flex-direction:column;
+ color:#85958c;font-size:11px;
+}
+.info{
+ margin:25px 12px;
+ padding:17px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ background:#0c1713;
+}
+.info h3{font-size:14px;margin-bottom:9px}
+.info p{font-size:11px;color:var(--muted);line-height:1.7}
+footer{
+ border-top:1px solid var(--border);
+ margin-top:25px;padding:22px 15px;
+ color:#819087;font-size:10px;line-height:1.8;
+}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+footer a{color:#b4c8bc;text-decoration:none}
+.sticky-ad{
+ position:fixed;bottom:0;left:0;right:0;
+ z-index:20;background:#0d1914;
+ border-top:1px solid #33443a;
+ min-height:65px;display:flex;
+ align-items:center;justify-content:center;
+}
+.sticky-inner{
+ width:100%;max-width:650px;
+ display:flex;align-items:center;
+ justify-content:center;padding:8px;
+}
+.sticky-inner .ad{width:100%;margin:0;min-height:48px}
+.close-ad{
+ position:absolute;right:7px;top:3px;
+ background:transparent;border:0;
+ color:#aab9b0;font-size:17px;cursor:pointer;
+}
+.notice{font-size:10px;color:#83968a;margin:10px 15px;line-height:1.5}
+@media(min-width:500px){
+ h1{font-size:39px}
+ .offers{padding:0 15px}
+ .hero{padding:30px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">Reward<span>Zone.</span></div>
+ <a href="#offers" class="header-link">EXPLORE OFFERS ↗</a>
+</header>
+
+<section class="hero">
+ <div class="tag">✦ DISCOVER • EXPLORE • ENJOY</div>
+ <h1>Discover offers<br>that <span>reward you.</span></h1>
+ <p class="subtitle">
+ Explore featured promotions, special offers and opportunities
+ from participating brands. Find something interesting today.
+ </p>
+</section>
+
+<!-- TOP BANNER AD -->
+<div class="ad">
+ <small>ADVERTISEMENT</small>
+ <!-- Place your banner advertising code here -->
+ <div>Top Banner Advertisement</div>
+</div>
+
+<div class="section-title" id="offers">
+ <h2>Featured Offers</h2>
+ <span>EXPLORE ALL ↗</span>
+</div>
+
+<div class="filters">
+ <button class="filter active" onclick="filterOffers('all',this)">All Offers</button>
+ <button class="filter" onclick="filterOffers('shopping',this)">Shopping</button>
+ <button class="filter" onclick="filterOffers('apps',this)">Apps</button>
+ <button class="filter" onclick="filterOffers('technology',this)">Technology</button>
+ <button class="filter" onclick="filterOffers('services',this)">Services</button>
+</div>
+
+<div class="offers" id="offerList"></div>
+
+<!-- SECOND AD PLACEMENT -->
+<div class="ad">
+ <small>ADVERTISEMENT</small>
+ <!-- Insert responsive banner ad code here -->
+ <div>Responsive Banner Advertisement</div>
+</div>
+
+<div class="info">
+ <h3>How featured offers work</h3>
+ <p>
+ Browse the available promotions and select an offer to visit
+ its sponsoring website. Each provider has its own eligibility,
+ terms and conditions. Read the provider's information before
+ participating. Offers are not guaranteed payments.
+ </p>
+</div>
+
+<div class="info">
+ <h3>Advertising disclosure</h3>
+ <p>
+ This website may display advertisements and sponsored links.
+ We may receive advertising revenue when visitors interact
+ with sponsored content. Sponsored offers are identified
+ separately from independent website information.
+ </p>
+</div>
+
+<footer>
+ <div class="logo">Reward<span>Zone.</span></div>
+ <div class="footer-links">
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms</a>
+  <a href="disclaimer.html">Disclaimer</a>
+ </div>
+ <p>© 2026 RewardZone. All rights reserved.</p>
+ <p>Information and offers are subject to change.</p>
+</footer>
+
+<!-- STICKY BOTTOM AD -->
+<div class="sticky-ad" id="stickyAd">
+ <button class="close-ad" onclick="closeSticky()">×</button>
+ <div class="sticky-inner">
+  <div class="ad">
+   <small>ADVERTISEMENT</small>
+   <!-- Place your sticky banner ad code here -->
+   <div>Bottom Banner Advertisement</div>
+  </div>
+ </div>
+</div>
+
+<script>
+
+/* ==================================
+   EDIT YOUR OFFERS HERE
+================================== */
+
+const offers = [
+ {
+  name:"Shopping Special Offers",
+  description:"Explore selected shopping promotions and deals.",
+  category:"shopping",
+  icon:"🛍️",
+  label:"Sponsored offer",
+  link:"https://YOUR-SPONSORED-LINK-1"
+ },
+ {
+  name:"Technology Offers",
+  description:"Discover technology products and featured promotions.",
+  category:"technology",
+  icon:"💻",
+  label:"Sponsored offer",
+  link:"https://YOUR-SPONSORED-LINK-2"
+ },
+ {
+  name:"Mobile App Promotions",
+  description:"Explore applications and their available promotions.",
+  category:"apps",
+  icon:"📱",
+  label:"Sponsored offer",
+  link:"https://YOUR-SPONSORED-LINK-3"
+ },
+ {
+  name:"Online Service Offers",
+  description:"Discover services and current promotional opportunities.",
+  category:"services",
+  icon:"🌐",
+  label:"Sponsored offer",
+  link:"https://YOUR-SPONSORED-LINK-4"
+ },
+ {
+  name:"Digital Shopping Deals",
+  description:"Browse digital shopping and featured brand offers.",
+  category:"shopping",
+  icon:"🎁",
+  label:"Sponsored offer",
+  link:"https://YOUR-SPONSORED-LINK-5"
+ },
+ {
+  name:"Explore New Applications",
+  description:"Discover new applications and promotional information.",
+  category:"apps",
+  icon:"🚀",
+  label:"Sponsored offer",
+  link:"https://YOUR-SPONSORED-LINK-6"
+ },
+ {
+  name:"Online Technology Services",
+  description:"Explore featured technology services and opportunities.",
+  category:"technology",
+  icon:"⚡",
+  label:"Sponsored offer",
+  link:"https://YOUR-SPONSORED-LINK-7"
+ },
+ {
+  name:"Special Online Promotions",
+  description:"Check out the latest participating provider offers.",
+  category:"services",
+  icon:"✨",
+  label:"Sponsored offer",
+  link:"https://YOUR-SPONSORED-LINK-8"
+ }
+];
+
+/* ==================================
+   DISPLAY OFFERS
+================================== */
+
+const offerList = document.getElementById("offerList");
+
+function displayOffers(category="all") {
+ offerList.innerHTML="";
+
+ const filtered=offers.filter(item =>
+  category==="all" || item.category===category
+ );
+
+ filtered.forEach((item,index)=>{
+  const card=document.createElement("div");
+  card.className="offer";
+
+  const icon=document.createElement("div");
+  icon.className="offer-icon";
+  icon.textContent=item.icon;
+
+  const info=document.createElement("div");
+  info.className="offer-info";
+
+  const heading=document.createElement("h3");
+  heading.textContent=item.name;
+
+  const description=document.createElement("p");
+  description.textContent=item.description;
+
+  const small=document.createElement("small");
+  small.textContent="Availability and conditions vary";
+
+  info.append(heading,description,small);
+
+  const right=document.createElement("div");
+  right.className="offer-right";
+
+  const label=document.createElement("strong");
+  label.textContent="FEATURED";
+
+  const button=document.createElement("button");
+  button.className="claim";
+  button.textContent="View Offer";
+  button.onclick=()=>openOffer(item.link);
+
+  const sponsored=document.createElement("span");
+  sponsored.className="sponsored";
+  sponsored.textContent="Sponsored";
+
+  right.append(label,button,sponsored);
+  card.append(icon,info,right);
+  offerList.appendChild(card);
+
+  // Insert native advertising after every 3 offers
+  if((index+1)%3===0 && index!==filtered.length-1){
+   const ad=document.createElement("div");
+   ad.className="inline-ad";
+   ad.innerHTML='<small>ADVERTISEMENT</small><div>In-feed Advertisement</div>';
+   offerList.appendChild(ad);
+  }
+ });
+}
+
+/* ==================================
+   SPONSORED LINK
+================================== */
+
+function openOffer(url){
+ if(!url || !url.startsWith("https://") ||
+    url.includes("YOUR-SPONSORED-LINK")){
+  alert("Please configure the sponsored offer link first.");
+  return;
+ }
+
+ window.open(url,"_blank","noopener,noreferrer");
+}
+
+/* ==================================
+   CATEGORY FILTER
+================================== */
+
+function filterOffers(category,button){
+ document.querySelectorAll(".filter").forEach(b=>
+  b.classList.remove("active")
+ );
+ button.classList.add("active");
+ displayOffers(category);
+}
+
+/* ==================================
+   STICKY AD CLOSE
+================================== */
+
+function closeSticky(){
+ document.getElementById("stickyAd").style.display="none";
+}
+
+displayOffers();
+
+</script>
+</body>
+</html>
