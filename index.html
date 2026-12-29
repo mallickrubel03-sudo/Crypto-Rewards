@@ -399,16 +399,7 @@ function displayOffers(category="all") {
   if((index+1)%3===0 && index!==filtered.length-1){
    const ad=document.createElement("div");
    ad.className="inline-ad";
-   ad.innerHTML='<script>
-  atOptions = {
-    'key' : 'b85c313e1be56350dd8da8d990639faa',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bicea.org/22/b85c313e1be56350dd8da8d990639faa"></script>';
+   ad.innerHTML='<small>ADVERTISEMENT</small><div>In-feed Advertisement</div>';
    offerList.appendChild(ad);
   }
  });
